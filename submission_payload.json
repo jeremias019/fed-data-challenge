@@ -1,0 +1,42 @@
+{
+  "name": "CONNECT-AF-style Anticoagulation Coverage Analysis",
+  "description": "Isolated-algorithm demo: anticoagulation coverage by region, using SYNTHETIC data structured to illustrate the statistic class used in Torabi et al. (2022), the single-TRE study CONNECT-AF's cross-TRE work extends. Not a reproduction of real findings.",
+  "inputs": [
+    {
+      "name": "af_cohort",
+      "description": "Synthetic AF patient cohort across three regions (no real patient data)",
+      "url": "s3://demo-bucket/synthetic_af_cohort.csv",
+      "path": "/data/synthetic_af_cohort.csv",
+      "type": "FILE"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "description": "Disclosure-checked anticoagulation coverage by region, pending Egress review",
+      "url": "s3://",
+      "path": "/outputs/result.json",
+      "type": "FILE"
+    },
+    {
+      "name": "chart",
+      "description": "Aggregate-only bar chart of approved coverage figures",
+      "url": "s3://",
+      "path": "/outputs/chart.png",
+      "type": "FILE"
+    }
+  ],
+  "executors": [
+    {
+      "image": "connect-af-anticoagulation-analysis:1.0",
+      "command": ["python", "analyse.py"],
+      "workdir": "/app",
+      "stdout": "/outputs/stdout",
+      "stderr": "/outputs/stderr"
+    }
+  ],
+  "tags": {
+    "project": "CONNECT-AF",
+    "tres": "SAIL|EoE-SDE|DPUK"
+  }
+}
